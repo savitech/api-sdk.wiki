@@ -15,7 +15,7 @@ As mentioned in our [API Standards](https://github.com/savitech/api-sdk/wiki/Sav
 
 ## Instructions
 #### FTP-based Ingestion
-FTP ingestion at Savi is via a fire-walled gateway. We do this via use of FTPS (i.e., Implicit FTP over TLS with Passive Transfer Mode). This enables us to provide a secured session with one-directional, immutable data transfer. Please contact help@savi.com if you need assistance or if your FTP client requires local storage of our SSL certificates. 
+FTP ingestion at Savi is via a fire-walled gateway. We do this via use of FTPS (i.e., _**Implicit FTP over TLS with Passive Transfer Mode**_). This enables us to provide a secured session with one-directional, immutable data transfer. Please contact help@savi.com if you need assistance or if your FTP client requires local storage of our SSL certificates. 
 
 #### Processing Based on Response Code
 Clients should:
