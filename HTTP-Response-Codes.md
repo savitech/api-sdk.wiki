@@ -15,13 +15,17 @@ As mentioned in our [API Standards](https://github.com/savitech/api-sdk/wiki/Sav
 | 503 | SERVICE UNAVAILABLE | The invoked service is temporarily unavailable |
 | 504 | DEPENDENCY UNAVAILABLE | The invoke service is dependent on an external service that is unavailable |
 
-#### Instructions
+## Instructions
 Clients should:
 * Assume anything with a `2xx` series response is a success
 * Not re-attempt any failure with a `4xx` series response. Re-attempts will still fail.
 * Re-attempt anything with a `5xx` series response (at least up to `N` times). These are temporary errors.
 
-#### Note (on 415 response)
+## Notes
+### Security
+Savi HTTP-based API endpoints will only accept data sent on `port:443` (i.e., HTTPS default port) to ensure customers do not send us unencrypted data.
+
+### 415 Response Code
 As outlined in our [API Standards] all functional APIs use JSON-based serialization and should be sent with `application/json` encoding in the HTTP context header. The exception are posts to Savi's IoTA Adaptor, which can accept any encoding format.
 
 All Savi API gateways will check linting and provide a `415` response if the request has unexpected or incorrect encoding.
