@@ -4,7 +4,7 @@ All of our APIs are true [REST](https://en.wikipedia.org/wiki/Representational_s
 _See [help](https://github.com/savitech/api-sdk/wiki/Help-On-REST-Verb-Use) on use of nouns and verbs for REST APIs if needed_
 
 ## Security
-Wherever allowed by the protocol, Savi employs TLS 1.2 to establish secure, encrypted sessions with directional confirmability of SSL certificates.
+Wherever allowed by the protocol, Savi employs TLS 1.2 to establish secure, encrypted sessions with bi-directional confirmability of SSL certificates.
 
 ## Authentication
 All of our APIs use API keys and passwords for authentication. How these are sent will depend on protocol used. In general use the apiKey as `username` and password as `password`. See distinct protocols for additional details
