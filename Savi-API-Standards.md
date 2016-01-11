@@ -10,7 +10,7 @@ Wherever allowed by the protocol, Savi employs TLS 1.2 to establish secure, encr
 All of our APIs use API keys and passwords for authentication. How these are sent will depend on protocol used. In general use the apiKey as `username` and password as `password`. See distinct protocols for additional details
 
 ## Serialization
-All of our functional APIs use JSON serialization for all request and response data. 
+All of our functional APIs use JSON serialization for all request and response data. Functional API requests should be sent with content encoding (a.k.a. content type) of `application/json`.
 
 The only exception is Savi' _Internet of Things Adapter_ ("IoTA"). Savi's IoTA can accept any input serialization. Its response is based on the input protocol. See Savi's Product Management for additional details on Savi's IoTA.
 
