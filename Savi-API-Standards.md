@@ -16,7 +16,7 @@ The only exception is Savi' _Internet of Things Adapter_ ("IoTA"). Savi's IoTA c
 
 ## Response Codes
 Savi uses strict protocol response codes to allow clients to make simple decisions without parsing response messages (e.g. never re-attempt an `HTTP` `POST` if receiving a `4xx` response code). Savi supports many protocols. See the respective page for response codes by protocol:
-* HTTP
+* [HTTP](https://github.com/savitech/api-sdk/wiki/HTTP-Response-Codes)
 * FTP
 * GPRS
 
