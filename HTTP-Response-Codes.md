@@ -8,8 +8,10 @@ As mentioned in our [API Standards](https://github.com/savitech/api-sdk/wiki/Sav
 | 402 | NO LONGER AUTHORIZED | Valid apiKey and password but account is no longer active |
 | 403 | RESOURCE FORBIDDEN | Valid credentials but user does not have permissions to view/modify the resource |
 | 404 | RESOURCE NOT FOUND | Request resource is not found |
+| 407 | PROXY AUTH FAILURE | User's credentials failed proxy authentication. Only used for SAML2-based users |
 | 409 | RESOURCE CONFLICT | User is attempting to modify the resource to a state that is not allowed or no longer applicable
 | 412 | PRECONDITIONS FAILED | User did not pass all required data fields
+| 413 | REQUEST TOO LARGE | User attempted to pass message larger than the protocol will support |
 | 415 | UNSUPPORTED SERIALIZATION  | User did not pass data in required format (see _Note_ below) |
 | 416 | UNSUPPORTED RANGE | User passed correct attributes but they do not fall in range of values supported |
 | 503 | SERVICE UNAVAILABLE | The invoked service is temporarily unavailable |
