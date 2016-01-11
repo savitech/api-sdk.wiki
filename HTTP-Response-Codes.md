@@ -25,7 +25,7 @@ Clients should:
 
 ## Notes
 ### Security
-Savi HTTP-based API endpoints will only accept data sent on `port:443` (i.e., HTTPS default port) to ensure customers do not send us unencrypted data.
+Savi HTTP-based API endpoints will only accept data sent on `port:443` (i.e., the HTTPS default port) to ensure customers do not send us unencrypted data.
 
 ### 415 Response Code
 As outlined in our [API Standards] all functional APIs use JSON-based serialization and should be sent with `application/json` encoding in the HTTP context header. The exception are posts to Savi's IoTA Adaptor, which can accept any encoding format.
