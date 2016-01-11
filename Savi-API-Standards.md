@@ -1,7 +1,7 @@
 ## Richardson Maturity Level 2+
 All of our APIs are true [REST](https://en.wikipedia.org/wiki/Representational_state_transfer) APIs. At Savi, we follow the [Richardson Maturity Model](http://martinfowler.com/articles/richardsonMaturityModel.html). All APIs have a minimum Maturity Level of 2 and a target Maturity Level of 3.
 
-_See more on use of nouns and verbs for REST APIs_
+_See [help](https://github.com/savitech/api-sdk/wiki/Help-On-REST-Verb-Use) on use of nouns and verbs for REST APIs if needed_
 
 ## Security
 Wherever allowed by the protocol, Savi employs TLS 1.2 to establish secure, encrypted sessions with directional confirmability of SSL certificates.
@@ -10,9 +10,9 @@ Wherever allowed by the protocol, Savi employs TLS 1.2 to establish secure, encr
 All of our APIs use API keys and passwords for authentication. How these are sent will depend on protocol used. In general use the apiKey as `username` and password as `password`. See distinct protocols for additional details
 
 ## Serialization
-All of our functional APIs use JSON serialization for all request and response data. The only exception is Savi' _Internet of Things Adapter_ ("IoTA"). Savi's IoTA can accept any input serialization. Its response is based on the input protocol.
+All of our functional APIs use JSON serialization for all request and response data. 
 
-_See Savi IoTA Overview for details._
+The only exception is Savi' _Internet of Things Adapter_ ("IoTA"). Savi's IoTA can accept any input serialization. Its response is based on the input protocol. See Savi's Product Management for additional details on Savi's IoTA.
 
 ## Response Codes
 Savi uses strict protocol response codes to allow clients to make simple decisions without parsing response messages (e.g. never re-attempt an `HTTP` `POST` if receiving a `4xx` response code). Savi supports many protocols. See the respective page for response codes by protocol:
