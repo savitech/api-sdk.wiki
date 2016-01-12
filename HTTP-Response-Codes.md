@@ -7,7 +7,7 @@ As mentioned in our [API Standards](https://github.com/savitech/api-sdk/wiki/Sav
 | 401 | UNAUTHORIZED | Invalid apiKey or password |
 | 402 | NO LONGER AUTHORIZED | Valid apiKey and password but account is no longer active |
 | 403 | RESOURCE FORBIDDEN | Valid credentials but user does not have permissions to view/modify the resource |
-| 404 | RESOURCE NOT FOUND | Request resource is not found |
+| 404 | RESOURCE NOT FOUND | Requested resource is not found |
 | 407 | PROXY AUTH FAILURE | User's credentials failed proxy authentication. Only used for SAML2-based users |
 | 409 | RESOURCE CONFLICT | User is attempting to modify the resource to a state that is not allowed or no longer applicable
 | 412 | PRECONDITIONS FAILED | User did not pass all required data fields
