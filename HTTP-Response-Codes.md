@@ -4,6 +4,7 @@ As mentioned in our [API Standards](https://github.com/savitech/api-sdk/wiki/Sav
 |:----:|:---------|:---------------------------------|
 | 200 | OK / SUCCESS | Any successful transaction |
 | 202 | ACCEPTED | Any transaction that was accepted, is valid, but will be performed later |
+| 204 | NO CONTENT | The request is valid but an answer is not possible due to the state of the resource |
 | 401 | UNAUTHORIZED | Invalid apiKey or password |
 | 402 | NO LONGER AUTHORIZED | Valid apiKey and password but account is no longer active |
 | 403 | RESOURCE FORBIDDEN | Valid credentials but user does not have permissions to view/modify the resource |
