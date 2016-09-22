@@ -26,7 +26,7 @@ Clients should:
 
 ## Notes
 ### Security
-Savi HTTP-based API endpoints will only accept data sent on `port:443` (i.e., the HTTPS default port) to ensure customers do not send us unencrypted data.
+Savi HTTP-based API endpoints will only accept data sent on `port:443` (i.e., the HTTPS default port) to ensure customers do not inadvertantly send us unencrypted data.
 
 ### Supported File Sizes
 Clients can POST messages up to 128 MB is size. Larger data transfer should use [FTPS](https://github.com/savitech/api-sdk/wiki/FTP-Response-Codes).
