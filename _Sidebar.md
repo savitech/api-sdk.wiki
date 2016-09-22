@@ -6,4 +6,4 @@
 4. [API Docs](https://github.com/savitech/api-sdk/wiki/API-Docs)
   * Applications
   * [Algorithms](https://algorithms.savi.io/apidocs/index.html)
-  * Ingestion
+  * [Ingestion](https://github.com/savitech/api-sdk/wiki/API-less-Ingestion)
