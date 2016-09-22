@@ -28,6 +28,9 @@ Clients should:
 ### Security
 Savi HTTP-based API endpoints will only accept data sent on `port:443` (i.e., the HTTPS default port) to ensure customers do not send us unencrypted data.
 
+### Supported File Sizes
+Clients can POST messages up to 128 MB is size. Larger data transfer should use [FTPS](https://github.com/savitech/api-sdk/wiki/FTP-Response-Codes).
+
 ### 415 Response Code
 As outlined in our [API Standards](https://github.com/savitech/api-sdk/wiki/Savi-API-Standards) all functional APIs use JSON-based serialization and should be sent with `application/json` encoding in the HTTP context header. The exception are posts to Savi's _IoTA Adaptor_, which can accept any encoding format.
 
