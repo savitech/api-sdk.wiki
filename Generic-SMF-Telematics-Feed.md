@@ -14,5 +14,5 @@ Any CSV transfer must include a header row with column names matching the field 
 Each **gen-telematics** message will include the following elements:
 
 ### Shipment Identity
-Shipment ID is required (see [Shipment Feeds]). Providing additional shipper and carrier data (including alternative reference IDs) enhances the analytics Savi can provide its customers:
+Shipment ID is required (see [Shipment Feeds](https://github.com/savitech/api-sdk/wiki/Generic-SMF-Shipment-SCM-Feed)). Providing additional shipper and carrier data (including alternative reference IDs) enhances the analytics Savi can provide its customers:
 
