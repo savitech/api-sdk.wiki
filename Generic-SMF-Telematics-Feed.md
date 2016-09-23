@@ -34,7 +34,7 @@ Vessel data is used to provide deeper analytics and performed added linking betw
 | `vesselOperatorId` | Vessel Operator ID (ID of driver, captain, etc.). Usually an anonymized ID. | Optional | `String` | `"21313"` | 
 | `vesselSpeedKph` | Vessel speed (in kilometers per hour) at time of read. | Optional | `Decimal` | `39.2` | 
 | `vesselHeadingDecimalDeg` | Vessel heading (in degrees), where `0` means True North. | Optional | `Decimal` | `17.2` | 
-| `vesselOdometerKm` | Vessel odometer reading (in kilometers) at time of read. | Optional | `String` | `"xxx"` | 
+| `vesselOdometerKm` | Vessel odometer reading (in kilometers) at time of read. | Optional | `Decimal` | `9999.9` | 
 | `vesselStatus` | Vessel Status. Open placeholder string in either `CamelClassCase` or `ALL_CAPS_UNDERSCORE` format. | Optional | `ASCII String` | `"UnderMaintenance"` | 
 
 ### Linked Cargo Information
