@@ -12,7 +12,7 @@ For all intents and purposes, one needs three pieces of data for shipment analyt
 
 
 | Stool Leg           | Purposes | Critical Linkages | Generic SMF Format |
-|:-------------------:|:----|:---------------------------------|---|
+|:--------------------|----|---------------------------------|---|
 | **Shipment Definition** | Defines what the shipment is, who the involved parties are, and what is going where (and when) | <ul><li>Shipment ID to Shipper</li><li>Shipment ID to Plan and POIs</li><li>Optional Vessel and Carrier IDs</li></ul> | Generic SMF Shipment SCM Feed |
 | **Read Data** | Defines what happened (e.g., geolocation updates, events, measures)  | <ul><li>Read to Timestamp</li><li>Read to Shipment ID (or Vessel ID)</li><li>Optional Read to Events, Affiliated Parties, Vessels, Assets, etc.</li></ul> | Generic SMF Telematics Feed | 
 | **POI Data** | Defines the points of interest where shipments, vessels, and assets travel to, are stored at, or should avoid  | <ul><li>Affiliate Entity to POI</li><li>Affiliate Reference IDs (and aliases) for POIs</li><li>POI to location</li><li>POI to business attributes</li></ul> | Generic POI Feed | 
