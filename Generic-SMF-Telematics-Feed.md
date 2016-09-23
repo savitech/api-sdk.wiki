@@ -72,4 +72,4 @@ Savi allows senders to include event information (one event per data read). If n
 
 | Field          | Description | Required? | Type | Example |
 |:---------------|-------------|:---------:|:-----:|--------------------|
-| `eventCode`    | Event name or code in either `CamelClassCase` or `ALL_CAPS_UNDERSCORE` format.<br>_Note: This can be used to convey events such as ASC X12 status update (e.g., `"X1NS"`) | Optional | `ASCII String` | `"IGNITION_ON"` |
+| `eventCode`    | Event name or code in either `CamelClassCase` or `ALL_CAPS_UNDERSCORE` format.<br><br>_Note: This can be used to convey events such as ASC X12 status update (e.g., `"X1NS"`)_ | Optional | `ASCII String` | `"IGNITION_ON"` |
