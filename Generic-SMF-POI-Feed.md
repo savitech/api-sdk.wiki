@@ -2,15 +2,15 @@
 This feed defines how customers can provide batch data in point of interest locations (a.k.a., POIs) used in Savi's geoinference-based analytics
 
 ## Formats Supported
-Data providers can send poi-definitions data in any of three formats:
+Data providers can send **poi-definition** data in any of three formats:
 * JSON
 * XML
 * CSV
 
-Note: The CSV must include a header row to enable us to guard against ordering issues.
+_Note:_ The CSV must include a header row to enable us to guard against ordering issues.
 
 ## Contents
-Each **`poi-definition`** will include the following elements. 
+Each **poi-definition** will include the following elements. 
 
 ### POI Identity Information
 _Note:_ Savi converts all reference names and IDs to UPPER CASE ASCII to confirm with global supply chain standards (e.g., X12, EDIFACT, UNLOCODE).
