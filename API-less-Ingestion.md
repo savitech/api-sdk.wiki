@@ -11,6 +11,8 @@ _See our [REST API Standards](https://github.com/savitech/api-sdk/wiki/Savi-API-
 
 API-less ingestion allows Savi to ingest data it is not ready to process (using this data later for mapping, analytics, testing, etc.). It also allows Savi to integrate with customers who do not have the resources to modify their data to fit a vendor-specific API.
 
+> Note: There is no _Swagger_ interface for this as: 1) There is no API and 2) We support ingestion using more than just HTTP.
+
 ## Out-of-the-Box Canonical Formats
 Savi has defined some out-of-the-box canonical data formats, based on our *Sensor Message Format* (a.k.a. *Sensor Message Universal Read Format*, or *"SMURF"*) that will trigger a broad range of downstream analytics along our Sensor Analytic Graph. Customers who are able to send data in this format will be able to use many Savi features and analytics immediately, out-of-the-box. See the respective pages for details:
 
