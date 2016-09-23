@@ -42,7 +42,7 @@ Cargo data is used to provide deeper analytics and performed added linking betwe
 
 | Field          | Description | Required? | Type | Example |
 |:---------------|-------------|:---------:|:-----:|--------------------|
-| `containerId` | Container code, if applicable. Examples include SSCC or ISO 6346 BIC code. | Optional | `ASCII String` | `"xxx"` | 
+| `containerId` | Container code, if applicable. Examples include [SSCC](http://www.gs1.org/serial-shipping-container-code-sscc) or [ISO 6346 BIC](https://en.wikipedia.org/wiki/ISO_6346) codes. | Optional | `ASCII String` | `"007189085627231896"` | 
 | `sealId` | Security seal ID, if applicable. Uses string type to support alpha-numeric characters, leading zeros, etc. | Optional | `ASCII String` | `"0101212121"` | 
 | `deviceId` | Universal Device ID of sensor or RFID tag (Auto ID identity, IMEI). | *See Note* | `ASCII String` | `"990000862471854"` | 
 
