@@ -18,5 +18,5 @@ Savi has defined some out-of-the-box canonical data formats, based on our *Senso
 
 * [Shipment Triangle Overview](https://github.com/savitech/api-sdk/wiki/Shipment-Triangle-Overview)
 * [Generic SMF POI Feed](https://github.com/savitech/api-sdk/wiki/Generic-SMF-POI-Feed) (and [Generic SMF Reference Alias Feed](https://github.com/savitech/api-sdk/wiki/Generic-SMF-POI-Reference-Alias-Feed))
-* Generic SMF Shipment SCM Feed
-* Generic SMF Telematics Feed
+* [Generic SMF Shipment SCM Feed](https://github.com/savitech/api-sdk/wiki/Generic-SMF-Shipment-SCM-Feed)
+* [Generic SMF Telematics Feed](https://github.com/savitech/api-sdk/wiki/Generic-SMF-Telematics-Feed)
