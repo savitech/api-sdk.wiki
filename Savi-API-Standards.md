@@ -12,7 +12,7 @@ All of our APIs use API keys and passwords for authentication. How these are sen
 ## Serialization
 All of our functional APIs use JSON serialization for all request and response data. Functional API requests should be sent with content encoding (a.k.a. content type) of `application/json`.
 
-The only exception is Savi' _Internet of Things Adapter_ ("IoTA"). Savi's IoTA can accept any input serialization. Its response is based on the input protocol. See Savi's Product Management for additional details on Savi's IoTA.
+The only exception is Savi' _Internet of Things Adapter_ ("IoTA"). Savi's IoTA can accept any input serialization (see [_API-less Ingestion_](https://github.com/savitech/api-sdk/wiki/API-less-Ingestion) for more information). Its response is based on the input protocol. See Savi's Product Management for additional details on Savi's IoTA.
 
 ## Response Codes
 Savi uses strict protocol response codes to allow clients to make simple decisions without parsing response messages (e.g. never re-attempt an `HTTP` `POST` if receiving a `4xx` response code). Savi supports many protocols. See the respective page for response codes by protocol:
