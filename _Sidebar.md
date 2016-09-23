@@ -4,6 +4,6 @@
   * [HTTPS](https://github.com/savitech/api-sdk/wiki/HTTP-Response-Codes)
   * [FTPS](https://github.com/savitech/api-sdk/wiki/FTP-Response-Codes)
 4. [API Docs](https://github.com/savitech/api-sdk/wiki/API-Docs)
-  * Applications
-  * [Algorithms](https://algorithms.savi.io/apidocs/index.html)
+  * [Applications](https://github.com/savitech/api-sdk/wiki/API-Docs)
+  * [Algorithms](https://github.com/savitech/api-sdk/wiki/API-Docs)
   * [Ingestion](https://github.com/savitech/api-sdk/wiki/API-less-Ingestion)
