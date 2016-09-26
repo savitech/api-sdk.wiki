@@ -1,7 +1,7 @@
 ## Background
 Some data providers cannot send commercial standard ASC X12 or are not using cellular- (or satellite-) enabled sensors. To provide geoinference-based visibility services for them, we support ingestion using a simplified standard geolocation message (a.k.a. **gen-telematics**).
 
-##Formats Supported
+## Formats Supported
 Data providers can send **gen-telematics** data in any of three formats:
 
 * JSON
