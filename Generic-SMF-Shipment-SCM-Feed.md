@@ -9,3 +9,62 @@ As `smf-shipment-x` messages have nested structure, they must be sent in a forma
 CSV is not supported as it does not support self-described, semi-structured data formats.
 
 In addition, users can post these messages to our generic _Notifications Events and Alerts about Things_ server farm (a.k.a. "NEAT") via REST API call. See Swagger for _Applications_ on our [_API Docs_](https://github.com/savitech/api-sdk/wiki/API-Docs) page.
+
+## SMF Shipment Draft and Shipment Start Contents
+The **`smf-shipment-define`** message will build an entire shipment and place it in a `DRAFT` state. The **`smf-shipment-start`** message will build a shipment and place it in a `READY` state. Both contain the same elements:
+
+### Action Indicator
+For POSTed date, the Action Indicator is the top level objecting containing the shipments information. For REST API calls this is the [verb component](https://github.com/savitech/api-sdk/wiki/Help-On-REST-Verb-Use) of the invoked URL.
+
+| Class          | Description | 
+|:---------------|:-------------|
+| `ShipmentDraft` | Create a shipment (with enclosed contents), placing it in a `DRAFT` state. 
+| `ShipmentStart` | Create a shipment (with enclosed contents), placing it in a `READY` state. 
+
+
+### Shipment Information
+Top-level information about the shipment. Provide _only one_ for each `ShipmentStart` or `ShipmentDraft` action.
+
+| Field          | Description | Required? | Type | Example |
+|:---------------|:------------|:---------:|:----:|:-------------------|
+| `shipperCode` | Shipper's identity code. Typically stock symbol, SCAC or other industry code. | **Mandatory** | `ASCII String` | `"AAPL"` | 
+| `shipmentId` | Unique ID for this shipment, as defined by the shipper. Uses string type to support alpha-numeric characters, leading zeros, etc. | **Mandatory** | `ASCII String` | `"03031234567"` | 
+| `actualStart` | Actual time the shipment should be considered moving into `READY` status. | **Mandatory for ShipmentStart** | `ISO-8601 timestamp as String` | `"2016-06-30T20:26:21.000001Z"` | 
+| `plannedStart` | Planned time the shipment should be move from `DRAFT` to `READY` status. | Optional | `ISO-8601 timestamp as String` | `"2016-06-30T20:00:00Z"` | 
+| `orderedShippingPlan` | Does the shipping plan consist or ordered or unordered stops (see _Note_ below) | Optional | `Boolean` | `true` | 
+| `shipmentType` | Indicator of type of shipment. Only passed through for analytics processing | Optional | `String` | `"DropShipment"` | 
+| `triggerEvent` | Name of event (in `ClassCamelCase`) that "triggered" the action. Used by customers who tie specific SCM events to shipment lifecycle | Optional | `String` | `"GoodsIssue"` | 
+| `referenceIds` | Savi can store multiple reference IDs for the shipment using a name-value pattern. Each of these values are tokenized and indexed (as searchable documents) to enable multiple reference-based Search. If these are used, the sender should send as an array of name value pairs:<br><br><ul><li>"referenceType": "anyString"</li><li>"referenceId": "anyString"</li></ul>Senders can provide _any number_ of referenceType-referenceId pairs | Optional | `References Array` | See _Reference_ examples below. | 
+
+> Note: Savi assumes all shipping plans to be ordered unless explicitly specified otherwise. Our largest suite of predicative analytics apply to ordered shipping plans.
+
+### Shipping Plan Definition
+Each shipment includes an array of one `stopDefinition` object per stop on the shipment. This includes the first (a.k.a. "Origin" stop) and the last (a.k.a. "Destination" stop). 
+
+Each `stopDefinition` consists of the following information:
+
+| Field          | Description | Required? | Type | Example |
+|:---------------|:------------|:---------:|:----:|:-------------------|
+| `stopNumber` | Sequence number of the stop in the shipment. Should be from `0` to `N` (where `0` is the Origin is `N` is number of legs).<br><br>This is used as a checksum to ensure order is correct. | **Mandatory** | `Integer` | `0` | 
+| `stopLocationCode` | Sender's unique location code for the stop. See [SMF Generic POI Feed](https://github.com/savitech/api-sdk/wiki/Generic-SMF-POI-Feed) for more. | **Mandatory** | `String` | `"B625"` | 
+| `plannedArrival` | Date-time the vessel is expected to arrive at this stop for pickup or drop-off. | Optional | `ISO-8601 timestamp as String` | `"2016-06-20T06:00:00-0400"` | 
+| `plannedDeparture` | Date-time the vessel is expected to leave from this stop. | Optional | `ISO-8601 timestamp as String` | `"2016-06-20T11:00:00-0400"` | 
+| `arrivingMode` | Planned transport mode for vessel arriving at this stop. Options are:<br><ul><li>air</li><li>ocean</li><li>truck</li><li>rail</li><li>intermodal</li></ul> | Optional | `ASCII String` | `"truck"` | 
+| `arrivingCarrierCode` | Carrier code for vessel planned to arrive at this stop | Optional | `ASCII String` | `"ACME"` | 
+| `arrivingVesselId` | ID of vessel planned to arrive at this stop. Globally unique IDs (e.g., IMO, VIN) are preferred. Uses string type to support alpha-numeric characters, leading zeros, etc. Must use UTF-8 if not ASCII. | Optional | `String` | `"1GKS2CKJ8FR528193"` | 
+| `arrivingVesselExpedited` | Indicator that the arriving vessel using expedited transport. Defaults to `false` if not specified. | Optional | `Boolean` | `false` | 
+| `arrivingTrackingDevicedId` | Identifier of Parent (or Master) device used for sensor-based tracking. Typically a cellular IMEI number. | Optional | `ASCII String` | `"356938035643809"` | 
+| `arrivingEtaComputationsSubscriber` | Indicator that the sender wish to have ETA computation updates sent back to its registered ingestion point for travel to this stop. Defaults to `false` if not specified. | Optional | `Boolean` | `false` | 
+| `arrivingEtaEventsSubscriber` | Indicator that the sender wish to have ETA events (e.g., `TrendingLate`) sent back to its registered ingestion point for travel to this stop. Defaults to `false` if not specified. | Optional | `Boolean` | `false` | 
+| `milestoneEventSubscriber` | Indicator that the sender wish to have milestone events (e.g., `ShippingPointArrival`, `ShippingPointDeparture`) sent back to its registered ingestion point for travel to and from this stop. Defaults to `false` if not specified. | Optional | `Boolean` | `true` | 
+| `references` | Stop-specific references. See description above. | Optional | `References Array` | See _Reference_ examples below. | 
+
+### Reference Array Object
+TODO
+
+## SMF Shipment End Contents
+The **`smf-shipment-end`** message will transition the shipment to a state of `ENDED`. This "turns off" ingestion of new data for the shipment and triggers wrap-up analytic summary (including Lambda-based replay of data to re-sort out-of-order and highly-delayed data to enhance analytic accuracy).
+
+> Note: If a sender ends a shipment before all milestones are reached then the shipment will 1) not have sufficient data for a full summary and – hence – 2) have fewer analytic summary options available.
+
+The **`smf-shipment-end`** message will include the following elements:
