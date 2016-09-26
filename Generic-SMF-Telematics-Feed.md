@@ -30,7 +30,7 @@ Vessel data is used to provide deeper analytics and performed added linking betw
 
 | Field          | Description | Required? | Type | Example |
 |:---------------|-------------|:---------:|:-----:|--------------------|
-| `vesselId` | Vessel ID. Globally unique IDs (e.g., IMO, VIN) are preferred. Uses string type to support alpha-numeric characters, leading zeros, etc. Must use Unicode if non-ASCII. | **Mandatory** | `String` | `"8814275"` |
+| `vesselId` | Vessel ID. Globally unique IDs (e.g., IMO, VIN) are preferred. Uses string type to support alpha-numeric characters, leading zeros, etc. Must use UTF-8 if not-ASCII. | **Mandatory** | `String` | `"8814275"` |
 | `vesselOperatorId` | Vessel Operator ID (ID of driver, captain, etc.). Usually an anonymized ID. | Optional | `String` | `"21313"` | 
 | `vesselSpeedKph` | Vessel speed (in kilometers per hour) at time of read. | Optional | `Decimal` | `39.2` | 
 | `vesselHeadingDecimalDeg` | Vessel heading (in degrees), where `0` means True North. | Optional | `Decimal` | `17.2` | 
