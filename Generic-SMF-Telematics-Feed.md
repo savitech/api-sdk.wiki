@@ -13,29 +13,34 @@ Any CSV transfer must include a header row with column names matching the field 
 ## Contents
 Each **gen-telematics** message will include the following elements:
 
-### Shipment Identity
-Shipment ID is required (see [Shipment Feeds](https://github.com/savitech/api-sdk/wiki/Generic-SMF-Shipment-SCM-Feed)). Providing additional shipper and carrier data (including alternative reference IDs) enhances the analytics Savi can provide its customers:
+### Vessel Information
+Vessel identity must be unique in order to correctly link vessel data to shipments, cargo, etc.
 
 | Field          | Description | Required? | Type | Example |
 |:---------------|-------------|:---------:|:-----:|--------------------|
-| `shipmentId` | Unique Shipment ID as identified by the shipper. Uses string type to support alpha-numeric characters, leading zeros, etc. | **Mandatory** | `ASCII String` | `"03031234567"` | 
-| `shipperCode` | Shipper's identity code. Typically stock symbol, SCAC or other industry code | *See Note* | `ASCII String` | `"AAPL"` | 
-| `carrierCode` | Carrier's identity code. Typically this is SCAC or equivalent | *See Note* | `ASCII String` | `"ACME"` | 
-| `referenceId` | Carrier's reference ID for the shipment. Can be any reference type. Uses string type to support alpha-numeric characters, leading zeros, etc. | Optional | `ASCII String` | `"BOL-1234"` | 
-
-*Note:* The sender must provide either a `shipperCode` or `carrierCode` (to ensure uniqueness). Both can be provided (often required for telematics data from 3PLs and other expeditors).
-
-### Linked Vessel Information
-Vessel data is used to provide deeper analytics and performed added linking between manifests, ASC X12 transaction sets, etc.
-
-| Field          | Description | Required? | Type | Example |
-|:---------------|-------------|:---------:|:-----:|--------------------|
-| `vesselId` | Vessel ID. Globally unique IDs (e.g., IMO, VIN) are preferred. Uses string type to support alpha-numeric characters, leading zeros, etc. Must use UTF-8 if not-ASCII. | **Mandatory** | `String` | `"8814275"` |
+| `vesselId` | Vessel ID. Globally unique IDs (e.g., IMO, VIN) are preferred. Uses string type to support alpha-numeric characters, leading zeros, etc. <br><br>_Note: Must send data in UTF-8 character set if not sending data in ASCII._ | **Mandatory** | `String` | `"1HWH491"` |
+| `vesselIdAuthority` | <div>Code indicating the entity or authority under which the `vesselId` is unique. For example:<br><br><ul><li>If the vesselId is a carrier vessel number (e.g., `66172`) then the `vesselIdAuthority` could be the carrier's SCAC code</li><li>If the vesselId is a license tag ID, then the `vesselIdAuthority` would need to be the legal authority (e.g., `"US-CA"`)</li><li>If the vesselId is a true global ID (e.g., IMO), then the `vesselIdAuthority` can be set to `"_GLOBAL_"`</li></ul></div> | **Mandatory** | `String` | `"US-CA"` |
 | `vesselOperatorId` | Vessel Operator ID (ID of driver, captain, etc.). Usually an anonymized ID. | Optional | `String` | `"21313"` | 
+| `vesselTelematicsId` | Unique ID of the telematics device used to transmit sensor data on the vessel. Typically a parent or in-vehicle sensor ID. Typically an IMEI number. | Optional | `ASCII String` | `"990000862471854"` |
 | `vesselSpeedKph` | Vessel speed (in kilometers per hour) at time of read. | Optional | `Decimal` | `39.2` | 
 | `vesselHeadingDecimalDeg` | Vessel heading (in degrees), where `0` means True North. | Optional | `Decimal` | `17.2` | 
 | `vesselOdometerKm` | Vessel odometer reading (in kilometers) at time of read. | Optional | `Decimal` | `9999.9` | 
 | `vesselStatus` | Vessel Status. Open placeholder string in either `CamelClassCase` or `ALL_CAPS_UNDERSCORE` format. | Optional | `ASCII String` | `"UnderMaintenance"` | 
+
+### Linked Shipment Information
+Providing additional shipper and carrier data (including alternative reference IDs) enhances the analytics Savi can provide its customers.
+
+> Note: If the sender provides a `shipperCode` and `shipmentId`, then Savi will use this to link the vessel's data to a shipment instead of attempting to pair the vessel to one or more shipments via our global _Thing-Pair Registry_.
+
+| Field          | Description | Required? | Type | Example |
+|:---------------|-------------|:---------:|:-----:|--------------------|
+| `shipmentId` | Unique Shipment ID as identified by the shipper. Uses string type to support alpha-numeric characters, leading zeros, etc. | Optional | `ASCII String` | `"03031234567"` | 
+| `shipperCode` | Shipper's identity code. Typically stock symbol, SCAC or other industry code | Optional | `ASCII String` | `"AAPL"` | 
+| `carrierCode` | Carrier's identity code. Typically this is SCAC or equivalent | Optional | `ASCII String` | `"ACME"` | 
+| `referenceId` | Carrier's reference ID for the shipment. Can be any reference type. Uses string type to support alpha-numeric characters, leading zeros, etc. | Optional | `ASCII String` | `"BOL-1234"` | 
+
+*Note:* The sender must provide either a `shipperCode` or `carrierCode` (to ensure uniqueness). Both can be provided (often required for telematics data from 3PLs and other expeditors).
+
 
 ### Linked Cargo Information
 Cargo data is used to provide deeper analytics and performed added linking between manifests, EDI transaction sets, etc.
