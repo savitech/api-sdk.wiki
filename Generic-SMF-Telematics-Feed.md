@@ -68,7 +68,7 @@ Cargo data is used to provide deeper analytics and performed added linking betwe
 |:---------------|-------------|:-----:|--------------------|
 | `latitudeDecimalDeg`<br>`longitudeDecimalDeg` | Latitude and longitude tuple (two CSV columns, two JSON elements, etc.) in decimal degrees (signed `DDD.DDDD`) format.<br>_This is Savi's preferred format._ | `Decimal` | `38.8043`<br>`-77.0924` |
 | `latitudeDecimalMin`<br>`longitudeDecimalMin` | Latitude and longitude tuple (two CSV columns, two JSON elements, etc.) in GPS-standard decimal minutes (signed `DDD,MM.MMMM`) format. | `DDD,MM.MMMM" String` | `"38,48.2580"`<br>`"-77,05.5440"` |
-| `latitudeDegMinSec`<br>`longitudeDegMinSec` | Latitude and longitude tuple (two CSV columns, two JSON elements, etc.) in degrees/minutes/seconds (signed `DDMMSS`) format.<br>_Savi only supports whole seconds-level resolution._ | `"DDMMSS" String` | `"385816"`<br>`"-770533"` |
+| `latitudeDegMinSec`<br>`longitudeDegMinSec` | Latitude and longitude tuple (two CSV columns, two JSON elements, etc.) in degrees/minutes/seconds (signed `DDDMMSS`) format.<br>_Savi only supports whole seconds-level resolution._ | `"DDDMMSS" String` | `"385816"`<br>`"-770533"` |
 
 ### Linked Event Information
 Savi allows senders to include event information (one event per data read). If no event is provided, Savi will treat the feed as a geolocation update (i.e., no event: just location and time for a given shipment).
