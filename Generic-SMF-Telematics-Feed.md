@@ -16,13 +16,15 @@ Each **gen-telematics** message will include the following elements:
 ### Vessel Information
 Vessel identity must be unique in order to correctly link vessel data to shipments, cargo, etc.
 
+> Note: Senders must include _at least one_ of the following: `vesselId`, `vesselLicenseTag`, `vesselName`, or `vesselCallSign`. A true globally unique `vesselId` is preferred. If this is not provided, Savi will attempt to map other IDs to a true unique `vesselId` in our _Thing-Pair Registry_.
+
 | Field          | Description | Required? | Type | Example |
 |:---------------|-------------|:---------:|:-----:|--------------------|
+| `vesselIdAuthority` | <div>Code indicating the entity or authority under which the `vesselId` is unique. For example:<br><br><ul><li>If the vesselId is a carrier vessel number (e.g., `66172`) then the `vesselIdAuthority` could be the carrier's SCAC code</li><li>If the vesselId is a license tag ID, then the `vesselIdAuthority` would need to be the legal authority (e.g., `"US-CA"`)</li><li>If the vesselId is a true global ID (e.g., IMO), then the `vesselIdAuthority` can be set to `"__GLOBAL__"`</li></ul></div> | Optional | `String` | `"SOLAS"` |
 | `vesselId` | Vessel ID. Globally unique IDs (e.g., IMO, VIN). Uses string type to support alpha-numeric characters, leading zeros, etc. | **Mandatory** | `ASCII String` | `"9446180"` |
 | `vesselLicenseTag` | Vessel License plate or Tag. Uses string type to support alpha-numeric characters, leading zeros, etc. <br><br>_Note: Must send data in UTF-8 character set if not sending data in ASCII._ | Optional | `String` | `"1HWH-491"` |
 | `vesselName` | Vessel Name. Uses string type to support alpha-numeric characters, leading zeros, etc. <br><br>_Note: Must send data in UTF-8 character set if not sending data in ASCII._ | Optional | `String` | `"ZHOU SHAN HAI"` |
 | `vesselCallSign` | Vessel Call Sign. Uses string type to support alpha-numeric characters, leading zeros, etc. <br><br>_Note: Must send data in UTF-8 character set if not sending data in ASCII._ | Optional | `ASCII String` | `"3EUZ7"` |
-| `vesselIdAuthority` | <div>Code indicating the entity or authority under which the `vesselId` is unique. For example:<br><br><ul><li>If the vesselId is a carrier vessel number (e.g., `66172`) then the `vesselIdAuthority` could be the carrier's SCAC code</li><li>If the vesselId is a license tag ID, then the `vesselIdAuthority` would need to be the legal authority (e.g., `"US-CA"`)</li><li>If the vesselId is a true global ID (e.g., IMO), then the `vesselIdAuthority` can be set to `"_GLOBAL_"`</li></ul></div> | **Mandatory** | `String` | `"SOLAS"` |
 | `vesselOperatorId` | Vessel Operator ID (ID of driver, captain, etc.). Usually an anonymized ID. | Optional | `String` | `"21313"` | 
 | `vesselTelematicsId` | Unique ID of the telematics device used to transmit sensor data on the vessel. Typically a parent or in-vehicle sensor ID. Typically an IMEI or MMSI number. | Optional | `ASCII String` | `"356329000"` |
 | `vesselSpeedKph` | Vessel speed (in kilometers per hour) at time of read. | Optional | `Decimal` | `39.2` | 
