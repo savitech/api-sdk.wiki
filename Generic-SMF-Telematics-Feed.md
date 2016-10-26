@@ -18,7 +18,7 @@ Vessel identity must be unique in order to correctly link vessel data to shipmen
 
 | Field          | Description | Required? | Type | Example |
 |:---------------|-------------|:---------:|:-----:|--------------------|
-| `vesselId` | Vessel ID. Globally unique IDs (e.g., IMO, VIN). Uses string type to support alpha-numeric characters, leading zeros, etc. <br><br>_Note: Must send data in UTF-8 character set if not sending data in ASCII._ | **Mandatory** | `ASCII String` | `"9446180"` |
+| `vesselId` | Vessel ID. Globally unique IDs (e.g., IMO, VIN). Uses string type to support alpha-numeric characters, leading zeros, etc. | **Mandatory** | `ASCII String` | `"9446180"` |
 | `vesselLicenseTag` | Vessel License plate or Tag. Uses string type to support alpha-numeric characters, leading zeros, etc. <br><br>_Note: Must send data in UTF-8 character set if not sending data in ASCII._ | Optional | `String` | `"1HWH-491"` |
 | `vesselName` | Vessel Name. Uses string type to support alpha-numeric characters, leading zeros, etc. <br><br>_Note: Must send data in UTF-8 character set if not sending data in ASCII._ | Optional | `String` | `"ZHOU SHAN HAI"` |
 | `vesselCallSign` | Vessel Call Sign. Uses string type to support alpha-numeric characters, leading zeros, etc. <br><br>_Note: Must send data in UTF-8 character set if not sending data in ASCII._ | Optional | `ASCII String` | `"3EUZ7"` |
