@@ -48,8 +48,8 @@ Savi will use the following information to drive rules for geoinferencing, algor
 
 | Field          | Description | Type | Default if not provided |
 |:---------------|-------------|:----:|--------------------|
-|`poiGeofence`|*Only supported for JSON feeds.<br>Geofence for the location. Must be provided in GeoJSON format as a [`Polygon`](http://geojson.org/geojson-spec.html#id4) object.|GeoJSON `String`|See `poiRadiusKm`|
-|`poiRadiusKm`|Size of geofence to build around the POI, in kilometers|`Decimal`|`1.0` km|
+|`poiGeofence`|*Only supported for JSON feeds.<br>Geofence for the location. Must be provided in GeoJSON format as a [`Polygon`](http://geojson.org/geojson-spec.html#id4) object.|GeoJSON `String`| Geofence built from `poiRadiusKm`|
+|`poiRadiusKm`|Size of geofence to build around the POI, in kilometers|`Decimal`| Calculated from `poiGeofence` or defaults to `1.0` km|
 |`poiType`|<div>Business classification of this location, as used by the customer organization. Savi options are:<br><ul><li>`"plant"` or `"P"`: Plant</li><li>`"distributionCenter"` or `"DC"`: Distribution Center</li><li>`"customerSite"` or `"C"`: Customer site</li></ul>In addition, Savi supports the following UNLOCODE functional use codes (named or numbered):<br><ul><li>`"port"` or `1`: Sea port</li><li>`"railTerminal"` or `2`: Rail Terminal</li><li>`"roadTerminal"` or `3`: Road Terminal/Inland Port</li><li>`"airport"` or `4`: Airport</li><li>`"postOffice"` or `5`: Post Office</li><li>`"border"` or `"B"`: Customs or Border Crossing</li></div>|`String`|`"shippingPoint"`|
 |`businessDivision`|Lowest level business division used by the organization to manage this POI|`String`|`Null`<br>Required if customer uses division-level organization|
 |`managingAffiliate`|Affiliate entity who manages this POI|`String`|Defaults to customer's organization entity code|
