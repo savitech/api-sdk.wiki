@@ -15,7 +15,6 @@ Senders can publish this data to Savi for [API-less ingestion](https://github.co
 
 ## SMF Shipment Create and Shipment Start Exchange Documents
 
-
 ### Action Indicator
 Indication of action desired:
 
@@ -25,22 +24,22 @@ Indication of action desired:
 
 The **create** action indicator will build an entire shipment and place it in a `Draft` state. The **start** action indicator will advance a shipment to the `Ready` state. Sending both will create then start the shipment.
 
+### Timestamp
+As-of time of the desired `actionIndicator`:
 
-### Shipment Information
-Top-level information about the shipment. Provide _only one_ for each `ShipmentStart` or `ShipmentDraft` action.
+| Field          | Description | Required? | Type | Example |
+|:---------------|:------------|:---------:|:----:|:-------------------|
+| `asOfUtc` | Actual time when the `actionIndicator` occurred. | **Mandatory** | `ISO-8601 timestamp as String` | `"2016-06-30T20:26:21.000001Z"` | 
+
+### Shipment Identity
+Top-level information identifying the shipment:
 
 | Field          | Description | Required? | Type | Example |
 |:---------------|:------------|:---------:|:----:|:-------------------|
 | `shipperCode` | Shipper's identity code. Typically stock symbol, SCAC or other industry code. | **Mandatory** | `ASCII String` | `"AAPL"` | 
 | `shipmentId` | Unique ID for this shipment, as defined by the shipper. Uses string type to support alpha-numeric characters, leading zeros, etc. | **Mandatory** | `ASCII String` | `"03031234567"` | 
-| `actualStart` | Actual time the shipment should be considered moving into `Ready` status. | **Mandatory for ShipmentStart** | `ISO-8601 timestamp as String` | `"2016-06-30T20:26:21.000001Z"` | 
-| `plannedStart` | Planned time the shipment should be move from `Draft` to `Ready` status. | Optional | `ISO-8601 timestamp as String` | `"2016-06-30T20:00:00Z"` | 
-| `orderedShippingPlan` | Does the shipping plan consist or ordered or unordered stops (see _Note_ below) | Optional | `Boolean` | `true` | 
-| `shipmentType` | Indicator of type of shipment. Only passed through for analytics processing | Optional | `String` | `"DropShipment"` | 
-| `triggerEvent` | Name of event (in `ClassCamelCase`) that "triggered" the action. Used by customers who tie specific SCM events to shipment lifecycle | Optional | `String` | `"GoodsIssue"` | 
 | `referenceIds` | Savi can store multiple reference IDs for the shipment using a name-value pattern. Each of these values are tokenized and indexed (as searchable documents) to enable multiple reference-based Search.<br><br>See _References Array_ below. | Optional | `References Array` | See _References Array_ examples below | 
 
-> Note: Savi assumes all shipping plans to be ordered unless explicitly specified otherwise. Our largest suite of predicative analytics apply to ordered shipping plans.
 
 ### Shipping Plan Definition
 Each shipment includes an array of one `stopDefinition` object per stop on the shipment. This includes the first (a.k.a. "Origin" stop) and the last (a.k.a. "Destination" stop). 
@@ -80,4 +79,4 @@ The **`smf-shipment-end`** message will include the following elements:
 | `referenceIds` | Savi can store multiple reference IDs for the shipment using a name-value pattern. Each of these values are tokenized and indexed (as searchable documents) to enable multiple reference-based Search.<br><br>See _References Array_ below. | Optional | `References Array` | See _References Array_ examples below | 
 
 ## References Object
-Savi can store multiple reference IDs for the shipment using a name-value pattern. Each of these values are tokenized and indexed (as searchable documents) to enable multiple reference-based Search. If these are used, the sender should send as an array of name value pairs:<br><br><ul><li>"referenceType": "anyString"</li><li>"referenceId": "anyString"</li></ul>Senders can provide _any number_ of referenceType-referenceId pairs
+Savi can store multiple reference IDs for the shipment using a name-value pattern. Each of these values are tokenized and indexed (as searchable documents) to enable multiple reference-based Search. If these are used, the sender should send as an array of name value pairs:<br><ul><li>"referenceType": "anyString"</li><li>"referenceId": "anyString"</li></ul>Senders can provide _any number_ of referenceType-referenceId pairs
