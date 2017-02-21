@@ -40,6 +40,24 @@ Top-level information identifying the shipment:
 | `shipmentId` | Unique ID for this shipment, as defined by the shipper. Uses string type to support alpha-numeric characters, leading zeros, etc. | **Mandatory** | `ASCII String` | `"03031234567"` | 
 | `referenceIds` | Savi can store multiple reference IDs for the shipment using a name-value pattern. Each of these values are tokenized and indexed (as searchable documents) to enable multiple reference-based Search.<br><br>See _References Array_ below. | Optional | `References Array` | See _References Array_ examples below | 
 
+##### `references` Object
+Savi can store multiple reference IDs for the shipment using a name-value pattern. Each of these values are tokenized and indexed (as searchable documents) to enable multiple reference-based Search. If these are used, the sender should send as an array of name value pairs:<br><ul><li>"type": "anyString"</li><li>"identifier": "anyString"</li></ul>Senders can provide _any number_ of referenceType-referenceId pairs.
+<br><br>
+**JSON Example:**
+```js
+  {
+    "references": [
+      {
+        "type": "Carrier Reference ID",
+        "identifier": "0205121312"
+      },
+      {
+        "type": "Bill of Lading",
+        "identifier": "BOM-1234"
+      }
+    ]
+  }
+```
 
 ### Shipping Plan Definition
 Each shipment includes two arrays:
@@ -95,5 +113,3 @@ The **`smf-shipment-end`** message will include the following elements:
 | `triggerEvent` | Name of event (in `ClassCamelCase`) that "triggered" the end action. Used by customers who tie specific SCM events to shipment lifecycle | Optional | `String` | `"GoodsReceipt"` | 
 | `referenceIds` | Savi can store multiple reference IDs for the shipment using a name-value pattern. Each of these values are tokenized and indexed (as searchable documents) to enable multiple reference-based Search.<br><br>See _References Array_ below. | Optional | `References Array` | See _References Array_ examples below | 
 
-## References Object
-Savi can store multiple reference IDs for the shipment using a name-value pattern. Each of these values are tokenized and indexed (as searchable documents) to enable multiple reference-based Search. If these are used, the sender should send as an array of name value pairs:<br><ul><li>"referenceType": "anyString"</li><li>"referenceId": "anyString"</li></ul>Senders can provide _any number_ of referenceType-referenceId pairs
