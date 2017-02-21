@@ -56,6 +56,17 @@ The `stops` definition is an array consisting of two or more stops, each consist
 | `stopNumber` | Sequence number of the stop in the shipment. Should be from `0` to `N` (where `0` is the Origin is `N` is number of legs).<br><br>This is used as a checksum to ensure order is correct. | **Mandatory** | `Integer` | `0` | 
 | `locationCode` | Sender's unique location code for the stop. See [SMF Generic POI Feed](https://github.com/savitech/api-sdk/wiki/Generic-SMF-POI-Feed) for more. | **Mandatory** | `String` | `"B625"` | 
 | `locationCodeAuthority` | Entity code for the jurisdiction of the `locationCode`. If this is omitted, Savi will assume the stop is on the customer's list of registered POIs (see [SMF Generic POI Feed](https://github.com/savitech/api-sdk/wiki/Generic-SMF-POI-Feed)). Customers can also use the following _global_ location code authorities:<br><ul><li>`"IATA"` - To indicate an IATA airport code </li><li>`"ICAO"` - To indicate a ICAO airport code</li><li>`"UNLOCODE"` - To indicate a UNLOCODE marine port code</li></ul> | _Optional_ | `String` | `"UNLOCODE"` | 
+| `plannedArrivalUtc` | Date-time the vessel is expected to arrive at this stop for pickup or drop-off. | Optional | `ISO-8601 timestamp as String` | `"2016-06-20T06:00:00-0400"` | 
+| `plannedDepartureUtc` | Date-time the vessel is expected to leave from this stop. | Optional | `ISO-8601 timestamp as String` | `"2016-06-20T11:00:00-0400"` | 
+
+#### `legs` defintion
+The `legs` definition is an array consisting of one more legs, each consisting of the following information:
+
+| Field          | Description | Required? | Type | Example |
+|:---------------|:------------|:---------:|:----:|:-------------------|
+| `legNumber` | Sequence number of the stop in the shipment. Should be from `0` to `N` (where `0` is the Origin is `N` is number of legs).<br><br>This is used as a checksum to ensure order is correct. | **Mandatory** | `Integer` | `0` | 
+| `locationCode` | Sender's unique location code for the stop. See [SMF Generic POI Feed](https://github.com/savitech/api-sdk/wiki/Generic-SMF-POI-Feed) for more. | **Mandatory** | `String` | `"B625"` | 
+| `locationCodeAuthority` | Entity code for the jurisdiction of the `locationCode`. If this is omitted, Savi will assume the stop is on the customer's list of registered POIs (see [SMF Generic POI Feed](https://github.com/savitech/api-sdk/wiki/Generic-SMF-POI-Feed)). Customers can also use the following _global_ location code authorities:<br><ul><li>`"IATA"` - To indicate an IATA airport code </li><li>`"ICAO"` - To indicate a ICAO airport code</li><li>`"UNLOCODE"` - To indicate a UNLOCODE marine port code</li></ul> | _Optional_ | `String` | `"UNLOCODE"` | 
 | `plannedArrival` | Date-time the vessel is expected to arrive at this stop for pickup or drop-off. | Optional | `ISO-8601 timestamp as String` | `"2016-06-20T06:00:00-0400"` | 
 | `plannedDeparture` | Date-time the vessel is expected to leave from this stop. | Optional | `ISO-8601 timestamp as String` | `"2016-06-20T11:00:00-0400"` | 
 | `arrivingMode` | Planned transport mode for vessel arriving at this stop. Options are:<br><ul><li>air</li><li>ocean</li><li>truck</li><li>rail</li><li>intermodal</li></ul> | Optional | `ASCII String` | `"truck"` | 
