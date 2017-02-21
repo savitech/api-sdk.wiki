@@ -1,25 +1,29 @@
 ## Background
-Data providers who do no use already integrated ERP and TMS shipment management feeds may instead send generic shipment logistics messages (a.k.a, `smf-shipment-x` where `x` is an action) to trigger real-time CEP and analytics.
+Data providers who do no use already integrated ERP and TMS shipment management feeds may instead send generic shipment logistics messages. These messages all use a data class known as `shipmentLifecycleEvent`. This data class is analogous to the same structure used to publish messages such as those used to exchange intermediate documents typical used in asynchronous message exchanges between Enterprise Buses, Publish/Subscribe systems, value-added networks, etc. As such, rather than using separate API for each action, `shipmentLifecycleEvent` messages use a single state-less "document" that indicates one or more actions, such as:
+* Shipment Creation
+* Shipment Start
+* Shipment End
 
 ## Formats Supported
-As `smf-shipment-x` messages have nested structure, they must be sent in a format that supports nest of arrays. Savi supports sending of these in the following formats:
+As `shipmentLifecycleEvent` messages have nested structure, they must be sent in a format that supports nest of arrays. Savi supports sending of these in the following formats:
 * JSON
 * XML
 
 CSV is not supported as it does not support self-described, semi-structured data formats.
 
-In addition, users can post these messages to our generic _Notifications Events and Alerts about Things_ server farm (a.k.a. "NEAT") via REST API call. See Swagger for _Applications_ on our [_API Docs_](https://github.com/savitech/api-sdk/wiki/API-Docs) page.
+Senders can publish this data to Savi for [API-less ingestion](https://github.com/savitech/api-sdk/wiki/API-less-Ingestion) or they can can post these messages to our generic _Notifications Events and Alerts about Things_ server farm (a.k.a. "NEAT") via REST API call (see Swagger for _Applications_ on our [_API Docs_](https://github.com/savitech/api-sdk/wiki/API-Docs) page).
 
-## SMF Shipment Draft and Shipment Start Contents
-The **`smf-shipment-define`** message will build an entire shipment and place it in a `Draft` state. The **`smf-shipment-start`** message will build a shipment and place it in a `Ready` state. Both contain the same elements:
+## SMF Shipment Create and Shipment Start Exchange Documents
+
 
 ### Action Indicator
-For POSTed date, the Action Indicator is the top level objecting containing the shipments information. For REST API calls this is the [verb component](https://github.com/savitech/api-sdk/wiki/Help-On-REST-Verb-Use) of the invoked URL.
+Indication of action desired:
 
-| Class          | Description | 
-|:---------------|:-------------|
-| `ShipmentDraft` | Create a shipment (with enclosed contents), placing it in a `Draft` state. 
-| `ShipmentStart` | Create a shipment (with enclosed contents), placing it in a `Ready` state. 
+| Field          | Description | Required? | Type | Example |
+|:---------------|:------------|:---------:|:----:|:-------------------|
+| `actionIndicators` | Array of desired actions: Options are:<br><ul><li>"create" - Create a shipment</li><li>"start" -Start a Shipment</li></ul> | **Mandatory** | `Array of Action Strings` | `["create", "start"]` | 
+
+The **create** action indicator will build an entire shipment and place it in a `Draft` state. The **start** action indicator will advance a shipment to the `Ready` state. Sending both will create then start the shipment.
 
 
 ### Shipment Information
