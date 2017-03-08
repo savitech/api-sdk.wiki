@@ -3,7 +3,7 @@ Savi uses an "API-less" approach to ingestion of data. Simply send data, in any 
 
 | Protocol | URL | Authentication Instructions |
 |:--------:|:----|:---------------------------------|
-| [HTTPS](https://github.com/savitech/api-sdk/wiki/FTP-Response-Codes) | `https://iota-https.savi.io` | In HTTP header, send `username=pubKey`, `password=password` |
+| [HTTPS](https://github.com/savitech/api-sdk/wiki/HTTP-Response-Codes) | `https://iota-https.savi.io` | In HTTP header, send `username=pubKey`, `password=password` |
 | [FTPS](https://github.com/savitech/api-sdk/wiki/FTP-Response-Codes) | `ftps://iota-ftps.savi.io` | `Logon ID = pubKey`, `Logon Password = password` |
 | [GPRS](https://github.com/savitech/api-sdk/wiki/GPRS-Ingestion-and-Response) | `tcp://iota-gprs.savi.io:xxxx` | Contact Savi Support for sensor-specific details |
 
