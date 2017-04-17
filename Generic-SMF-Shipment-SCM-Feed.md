@@ -215,5 +215,5 @@ The shipment eend message will include the following elements:
 | `shipmentId` | Unique ID for this shipment, as defined by the shipper. Uses string type to support alpha-numeric characters, leading zeros, etc. | **Mandatory** | `ASCII String` | `"03031234567"` | 
 | `sourceType` | What type of source is this from: Options are:<br><ul><li>`"operator"` - Human-entry</li><li>`"system"` -System feed</li></ul> | **Mandatory** | `String` | `"system"` | 
 | `sourceId` | Optional ID of your source. Typically consists of an ERP system ID or end user ID. | _Optional_ | `String` | `"S5P"` |
-| `actionIndicators` | Array of desired actions: Options are:<br><ul><li>`"end"` - End a shipment</li><li></ul> | **Mandatory** | `Array of Action Strings` | `["end"]` | 
+| `actionIndicators` | Array of desired actions: Options are:<br><ul><li>`"end"` - End a shipment</li></ul> | **Mandatory** | `Array of Action Strings` | `["end"]` | 
 | `asOfUtc` | Actual time when the `actionIndicator` occurred. | **Mandatory** | `ISO-8601 timestamp as String` | `"2016-07-05T12:15:21Z"` | 
