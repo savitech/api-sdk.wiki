@@ -13,10 +13,16 @@ CSV is not supported as it does not support self-described, semi-structured data
 
 Senders can publish this data to Savi for [API-less ingestion](https://github.com/savitech/api-sdk/wiki/API-less-Ingestion) or they can can post these messages to our generic _Notifications Events and Alerts about Things_ server farm (a.k.a. "NEAT") via REST API call (see Swagger for _Applications_ on our [_API Docs_](https://github.com/savitech/api-sdk/wiki/API-Docs) page).
 
+
+## SMF Shipment Create and Shipment Start Exchange Data Dictionary
+The **create** action indicator will build an entire shipment and place it in a `Draft` state. The **start** action indicator will advance a shipment to the `Ready` state. 
+
+> Note: Sending both action indicators will create, then start, the shipment.
+
 ### Examples
 The following two examples are the simplest shipments possible (one-stop, one-mode):
 
-JSON example:
+In JSON:
 ```js
 {
   "shipmentLifecycleEvent": {
@@ -64,7 +70,7 @@ JSON example:
   }
 }
 ```
-XML example (of the same shipment):
+In XML:
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
     <shipmentLifecycleEvent>
@@ -104,7 +110,6 @@ XML example (of the same shipment):
     </shipmentLifecycleEvent>
 ```
 
-## SMF Shipment Create and Shipment Start Exchange Data Dictionary
 
 ### Action Indicator
 Indication of action desired:
@@ -114,8 +119,6 @@ Indication of action desired:
 | `actionIndicators` | Array of desired actions: Options are:<br><ul><li>`"create"` - Create a shipment</li><li>`"start"` -Start a Shipment</li></ul> | **Mandatory** | `Array of Action Strings` | `["create", "start"]` | 
 | `sourceType` | What type of source is this from: Options are:<br><ul><li>`"operator"` - Human-entry</li><li>`"system"` -System feed</li></ul> | **Mandatory** | `String` | `"system"` | 
 | `sourceId` | Optional ID of your source. Typically consists of an ERP system ID or end user ID. | _Optional_ | `String` | `"S5P"` | 
-
-> Note: The **create** action indicator will build an entire shipment and place it in a `Draft` state. The **start** action indicator will advance a shipment to the `Ready` state. Sending both will create then start the shipment.
 
 ### Timestamp
 As-of time on which the desired `actionIndicator` occurred:
@@ -167,19 +170,50 @@ The `legs` definition is an array consisting of one more legs, each consisting o
 | `expedited` | Boolean Flag indicating whether this leg is expedited. (Savi will assume `False` | Optional | `Boolean` | `true` | 
 
 
-## SMF Shipment End Contents
-The **`smf-shipment-end`** message will transition the shipment to a state of `ENDED`. This "turns off" ingestion of new data for the shipment and triggers wrap-up analytic summary (including Lambda-based replay of data to re-sort out-of-order and highly-delayed data to enhance analytic accuracy).
+## SMF Shipment End Exchange Data Dictionary
+The **end** action indicator will transition the shipment to a state of `ENDED`. This "turns off" ingestion of new data for the shipment and triggers wrap-up analytic summary (including Lambda-based replay of data to re-sort out-of-order and highly-delayed data to enhance analytic accuracy).
 
 > Note: If a sender ends a shipment before all milestones are reached then the shipment will 1) not have sufficient data for a full summary and – hence – 2) have fewer analytic summary options available.
 
-The **`smf-shipment-end`** message will include the following elements:
+### Examples
+Examples to end the examples started above:
+
+In JSON:
+```js
+{
+  "shipmentLifecyleEvent": {
+    "shipperCode": "[YOUR_SHIPPER_CODE]",
+    "shipmentId": "[YOUR_SHIPMENT_ID]",
+    "sourceId": "[YOUR_SYSTEM_ID or USER_ID]",
+    "sourceType": "operator",
+    "actionIndicators": [
+      "end"
+    ],
+    "asOfUtc": "2016-07-05T12:15:21Z"
+  }
+}
+```
+In XML:
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+	<shipmentLifecyleEvent>
+		<shipperCode>[YOUR_SHIPPER_CODE]</shipperCode>
+		<shipmentId>[YOUR_SHIPMENT_ID]</shipmentId>
+		<sourceId>[YOUR_SYSTEM_ID or USER_ID]</sourceId>
+		<sourceType>operator</sourceType>
+		<actionIndicators>end</actionIndicators>
+		<asOfUtc>2016-07-05T12:15:21Z</asOfUtc>
+	</shipmentLifecyleEvent>
+```
+
+
+The shipment eend message will include the following elements:
 
 | Field          | Description | Required? | Type | Example |
 |:---------------|:------------|:---------:|:----:|:-------------------|
 | `shipperCode` | Shipper's identity code. Typically stock symbol, SCAC or other industry code. | **Mandatory** | `ASCII String` | `"AAPL"` | 
 | `shipmentId` | Unique ID for this shipment, as defined by the shipper. Uses string type to support alpha-numeric characters, leading zeros, etc. | **Mandatory** | `ASCII String` | `"03031234567"` | 
-| `actualEnd` | Actual time the shipment should be considered moving into `Ended` status. | **Mandatory** | `ISO-8601 timestamp as String` | `"2016-06-30T20:26:21.000001Z"` | 
-| `plannedEnd` | Planned time the shipment should be moved from `InTransit` to `Ended` status. | Optional | `ISO-8601 timestamp as String` | `"2016-06-30T20:00:00Z"` | 
-| `triggerEvent` | Name of event (in `ClassCamelCase`) that "triggered" the end action. Used by customers who tie specific SCM events to shipment lifecycle | Optional | `String` | `"GoodsReceipt"` | 
-| `referenceIds` | Savi can store multiple reference IDs for the shipment using a name-value pattern. Each of these values are tokenized and indexed (as searchable documents) to enable multiple reference-based Search.<br><br>See _References Array_ below. | Optional | `References Array` | See _References Array_ examples below | 
-
+| `sourceType` | What type of source is this from: Options are:<br><ul><li>`"operator"` - Human-entry</li><li>`"system"` -System feed</li></ul> | **Mandatory** | `String` | `"system"` | 
+| `sourceId` | Optional ID of your source. Typically consists of an ERP system ID or end user ID. | _Optional_ | `String` | `"S5P"` |
+| `actionIndicators` | Array of desired actions: Options are:<br><ul><li>`"end"` - End a shipment</li><li></ul> | **Mandatory** | `Array of Action Strings` | `["end"]` | 
+| `asOfUtc` | Actual time when the `actionIndicator` occurred. | **Mandatory** | `ISO-8601 timestamp as String` | `"2016-07-05T12:15:21Z"` | 
