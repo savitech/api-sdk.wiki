@@ -112,8 +112,10 @@ Indication of action desired:
 | Field          | Description | Required? | Type | Example |
 |:---------------|:------------|:---------:|:----:|:-------------------|
 | `actionIndicators` | Array of desired actions: Options are:<br><ul><li>`"create"` - Create a shipment</li><li>`"start"` -Start a Shipment</li></ul> | **Mandatory** | `Array of Action Strings` | `["create", "start"]` | 
+| `sourceType` | What type of source is this from: Options are:<br><ul><li>`"operator"` - Human-entry</li><li>`"system"` -System feed</li></ul> | **Mandatory** | `String` | `"system"` | 
+| `sourceId` | Optional ID of your source. Typically consists of an ERP system ID or end user ID. | _Optional_ | `String` | `"S5P"` | 
 
-The **create** action indicator will build an entire shipment and place it in a `Draft` state. The **start** action indicator will advance a shipment to the `Ready` state. Sending both will create then start the shipment.
+> Note: The **create** action indicator will build an entire shipment and place it in a `Draft` state. The **start** action indicator will advance a shipment to the `Ready` state. Sending both will create then start the shipment.
 
 ### Timestamp
 As-of time on which the desired `actionIndicator` occurred:
