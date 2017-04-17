@@ -13,7 +13,98 @@ CSV is not supported as it does not support self-described, semi-structured data
 
 Senders can publish this data to Savi for [API-less ingestion](https://github.com/savitech/api-sdk/wiki/API-less-Ingestion) or they can can post these messages to our generic _Notifications Events and Alerts about Things_ server farm (a.k.a. "NEAT") via REST API call (see Swagger for _Applications_ on our [_API Docs_](https://github.com/savitech/api-sdk/wiki/API-Docs) page).
 
-## SMF Shipment Create and Shipment Start Exchange Documents
+### Examples
+The following two examples are the simplest shipments possible (one-stop, one-mode):
+
+JSON example:
+```js
+{
+  "shipmentLifecycleEvent": {
+    "sourceType": "system",
+    "sourceId": "[YOUR_SYSTEM_ID]",
+    "shipperCode": "[YOUR SHIPPER CODE]",
+    "shipmentId": "[YOUR SHIPMENT ID]",
+    "references": [
+      {
+        "type": "billOfMaterials",
+        "identifier": "BOM456"
+      },
+      {
+        "type": "bookingNumber",
+        "identifier": "BN123"
+      }
+    ],
+    "actionIndicators": [
+      "create",
+      "start"
+    ],
+    "asOfUtc": "2017-04-05T20:07:20.550Z",
+    "stops": [
+      {
+        "locationCode": "PLANT123",
+        "number": 0,
+        "plannedArrivalUtc": null,
+        "plannedDepartureUtc": "2017-04-01T12:00:00Z"
+      },
+      {
+        "locationCode": "DC456",
+        "number": 1,
+        "plannedArrivalUtc": "2017-04T11:00:00Z",
+        "plannedDepartureUtc": null
+      }
+    ],
+    "legs": [
+      {
+        "carrierScac": "AABC",
+        "expedited": false,
+        "mode": "truck",
+        "number": 1
+      }
+    ]
+  }
+}
+```
+XML example (of the same shipment):
+```xml
+<?xml version="1.0" encoding="UTF-8" ?>
+    <shipmentLifecycleEvent>
+        <sourceType>system</sourceType>
+        <sourceId>[YOUR_SYSTEM_ID]</sourceId>
+        <shipperCode>[YOUR SHIPPER CODE]</shipperCode>
+        <shipmentId>[YOUR SHIPMENT ID]</shipmentId>
+        <references>
+            <type>billOfMaterials</type>
+            <identifier>BOM456</identifier>
+        </references>
+        <references>
+            <type>bookingNumber</type>
+            <identifier>BN123</identifier>
+        </references>
+        <actionIndicators>create</actionIndicators>
+        <actionIndicators>start</actionIndicators>
+        <asOfUtc>2017-04-05T20:07:20.550Z</asOfUtc>
+        <stops>
+            <locationCode>PLANT123</locationCode>
+            <number>0</number>
+            <plannedArrivalUtc />
+            <plannedDepartureUtc>2017-04-01T12:00:00Z</plannedDepartureUtc>
+        </stops>
+        <stops>
+            <locationCode>DC456</locationCode>
+            <number>1</number>
+            <plannedArrivalUtc>2017-04T11:00:00Z</plannedArrivalUtc>
+            <plannedDepartureUtc />
+        </stops>
+        <legs>
+            <carrierScac>AABC</carrierScac>
+            <expedited>false</expedited>
+            <mode>truck</mode>
+            <number>1</number>
+        </legs>
+    </shipmentLifecycleEvent>
+```
+
+## SMF Shipment Create and Shipment Start Exchange Data Dictionary
 
 ### Action Indicator
 Indication of action desired:
@@ -25,7 +116,7 @@ Indication of action desired:
 The **create** action indicator will build an entire shipment and place it in a `Draft` state. The **start** action indicator will advance a shipment to the `Ready` state. Sending both will create then start the shipment.
 
 ### Timestamp
-As-of time of the desired `actionIndicator`:
+As-of time on which the desired `actionIndicator` occurred:
 
 | Field          | Description | Required? | Type | Example |
 |:---------------|:------------|:---------:|:----:|:-------------------|
@@ -38,35 +129,19 @@ Top-level information identifying the shipment:
 |:---------------|:------------|:---------:|:----:|:-------------------|
 | `shipperCode` | Shipper's identity code. Typically stock symbol, SCAC or other industry code. | **Mandatory** | `ASCII String` | `"AAPL"` | 
 | `shipmentId` | Unique ID for this shipment, as defined by the shipper. Uses string type to support alpha-numeric characters, leading zeros, etc. | **Mandatory** | `ASCII String` | `"03031234567"` | 
-| `referenceIds` | Savi can store multiple reference IDs for the shipment using a name-value pattern. Each of these values are tokenized and indexed (as searchable documents) to enable multiple reference-based Search.<br><br>See _References Array_ below. | Optional | `References Array` | See _References Array_ examples below | 
+| `referenceIds` | Savi can store multiple reference IDs for the shipment using a name-value pattern. Each of these values are tokenized and indexed (as searchable documents) to enable multiple reference-based Search.<br><br>See _References Array_ below. | Optional | `References Array` | See _References Object_ examples below | 
 
-##### `references` Object
-Savi can store multiple reference IDs for the shipment using a name-value pattern. Each of these values are tokenized and indexed (as searchable documents) to enable multiple reference-based Search. If these are used, the sender should send as an array of name value pairs:<br><ul><li>"type": "anyString"</li><li>"identifier": "anyString"</li></ul>Senders can provide _any number_ of referenceType-referenceId pairs.
-<br><br>
-**JSON Example:**
-```js
-  {
-    "references": [
-      {
-        "type": "Carrier Reference ID",
-        "identifier": "0205121312"
-      },
-      {
-        "type": "Bill of Lading",
-        "identifier": "BOM-1234"
-      }
-    ]
-  }
-```
+##### References Object
+Savi can store multiple reference IDs for the shipment using a keyname-value pattern. Each of these values are tokenized and indexed (as searchable documents) to enable multiple reference-based Search. If these are used, the sender should send as an array of name value pairs:<br><ul><li>"type": "anyString"</li><li>"identifier": "anyString"</li></ul>Senders can provide _any number_ of referenceType-referenceId pairs. See the above reference examples in JSON and XML.
 
 ### Shipping Plan Definition
 Each shipment includes two arrays:
-* `stops` indicating the planned shipping points and when the shipment will stop
+* `stops` indicating the planned shipping points (and optional schedule) where shipment will pick-up, drop-off, or trans-ship goods
 * `legs` indicating how the shipment will be transported (and tracked) between stops
 
 > The number of stops must be greater than or equal to two shipping points. The number of legs must be equal to the number of stops minus one. Savi supports "milk man" routes where the same stop can occur more than once on a shipment (as long as the same stop is not consecutive).
 
-#### `stops` defintion
+#### Stops defintion
 The `stops` definition is an array consisting of two or more stops, each consisting of the following information:
 
 | Field          | Description | Required? | Type | Example |
