@@ -194,7 +194,7 @@ In JSON:
 }
 ```
 In XML:
-```
+```xml
 <?xml version="1.0" encoding="UTF-8" ?>
 	<shipmentLifecyleEvent>
 		<shipperCode>[YOUR_SHIPPER_CODE]</shipperCode>
