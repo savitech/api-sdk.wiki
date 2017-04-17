@@ -146,31 +146,24 @@ The `stops` definition is an array consisting of two or more stops, each consist
 
 | Field          | Description | Required? | Type | Example |
 |:---------------|:------------|:---------:|:----:|:-------------------|
-| `stopNumber` | Sequence number of the stop in the shipment. Should be from `0` to `N` (where `0` is the Origin is `N` is number of legs).<br><br>This is used as a checksum to ensure order is correct. | **Mandatory** | `Integer` | `0` | 
+| `number` | Sequence number of the stop in the shipment. Should be from `0` to `N` (where `0` is the Origin is `N` is number of legs).<br><br>This is used as a checksum to ensure order is correct. | **Mandatory** | `Integer` | `0` | 
 | `locationCode` | Sender's unique location code for the stop. See [SMF Generic POI Feed](https://github.com/savitech/api-sdk/wiki/Generic-SMF-POI-Feed) for more. | **Mandatory** | `String` | `"B625"` | 
 | `locationCodeAuthority` | Entity code for the jurisdiction of the `locationCode`. If this is omitted, Savi will assume the stop is on the customer's list of registered POIs (see [SMF Generic POI Feed](https://github.com/savitech/api-sdk/wiki/Generic-SMF-POI-Feed)). Customers can also use the following _global_ location code authorities:<br><ul><li>`"IATA"` - To indicate an IATA airport code </li><li>`"ICAO"` - To indicate a ICAO airport code</li><li>`"UNLOCODE"` - To indicate a UNLOCODE marine port code</li></ul> | _Optional_ | `String` | `"UNLOCODE"` | 
 | `plannedArrivalUtc` | Date-time the vessel is expected to arrive at this stop for pickup or drop-off. | Optional | `ISO-8601 timestamp as String` | `"2016-06-20T06:00:00-0400"` | 
 | `plannedDepartureUtc` | Date-time the vessel is expected to leave from this stop. | Optional | `ISO-8601 timestamp as String` | `"2016-06-20T11:00:00-0400"` | 
 
-#### `legs` defintion
+> Note: Savi will support ISO-8601 timestamps at resolution levels between whole seconds and milliseconds, inclusive.
+
+#### Legs defintion
 The `legs` definition is an array consisting of one more legs, each consisting of the following information:
 
 | Field          | Description | Required? | Type | Example |
 |:---------------|:------------|:---------:|:----:|:-------------------|
-| `legNumber` | Sequence number of the stop in the shipment. Should be from `0` to `N` (where `0` is the Origin is `N` is number of legs).<br><br>This is used as a checksum to ensure order is correct. | **Mandatory** | `Integer` | `0` | 
-| `locationCode` | Sender's unique location code for the stop. See [SMF Generic POI Feed](https://github.com/savitech/api-sdk/wiki/Generic-SMF-POI-Feed) for more. | **Mandatory** | `String` | `"B625"` | 
-| `locationCodeAuthority` | Entity code for the jurisdiction of the `locationCode`. If this is omitted, Savi will assume the stop is on the customer's list of registered POIs (see [SMF Generic POI Feed](https://github.com/savitech/api-sdk/wiki/Generic-SMF-POI-Feed)). Customers can also use the following _global_ location code authorities:<br><ul><li>`"IATA"` - To indicate an IATA airport code </li><li>`"ICAO"` - To indicate a ICAO airport code</li><li>`"UNLOCODE"` - To indicate a UNLOCODE marine port code</li></ul> | _Optional_ | `String` | `"UNLOCODE"` | 
-| `plannedArrival` | Date-time the vessel is expected to arrive at this stop for pickup or drop-off. | Optional | `ISO-8601 timestamp as String` | `"2016-06-20T06:00:00-0400"` | 
-| `plannedDeparture` | Date-time the vessel is expected to leave from this stop. | Optional | `ISO-8601 timestamp as String` | `"2016-06-20T11:00:00-0400"` | 
-| `arrivingMode` | Planned transport mode for vessel arriving at this stop. Options are:<br><ul><li>air</li><li>ocean</li><li>truck</li><li>rail</li><li>intermodal</li></ul> | Optional | `ASCII String` | `"truck"` | 
-| `arrivingCarrierCode` | Carrier code for vessel planned to arrive at this stop | Optional | `ASCII String` | `"ACME"` | 
-| `arrivingVesselId` | ID of vessel planned to arrive at this stop. Globally unique IDs (e.g., IMO, VIN) are preferred. Uses string type to support alpha-numeric characters, leading zeros, etc. Must use UTF-8 if not ASCII. | Optional | `String` | `"1GKS2CKJ8FR528193"` | 
-| `arrivingVesselExpedited` | Indicator that the arriving vessel using expedited transport. Defaults to `false` if not specified. | Optional | `Boolean` | `false` | 
-| `arrivingTrackingDevicedId` | Identifier of Parent (or Master) device used for sensor-based tracking. Typically a cellular IMEI number. | Optional | `ASCII String` | `"356938035643809"` | 
-| `arrivingEtaTimesSubscriber` | Indicator that the sender wish to have ETA computation updates sent back to its registered ingestion point for travel to this stop. Defaults to `false` if not specified. | Optional | `Boolean` | `false` | 
-| `arrivingEtaEventsSubscriber` | Indicator that the sender wish to have ETA events (e.g., `TrendingLate`) sent back to its registered ingestion point for travel to this stop. Defaults to `false` if not specified. | Optional | `Boolean` | `false` | 
-| `milestoneEventSubscriber` | Indicator that the sender wish to have milestone events (e.g., `ShippingPointArrival`, `ShippingPointDeparture`) sent back to its registered ingestion point for travel to and from this stop. Defaults to `false` if not specified. | Optional | `Boolean` | `true` | 
-| `references` | Stop-specific references. See _References Array_ below. | Optional | `References Array` | See _References Array_ examples below | 
+| `number` | Sequence number of the leg in the shipment. Should be from `1` to `N` (`N` is number of legs).<br><br>This is used as a checksum to ensure order is correct. | **Mandatory** | `Integer` | `1` | 
+| `mode` | Planned transport mode for vessel traversing this leg. Options are:<br><ul><li>air</li><li>ocean</li><li>truck</li><li>rail</li><li>intermodal</li></ul> | Optional | `ASCII String` | `"truck"` | 
+| `carrierScac` | Carrier code for vessel planned to traverse this leg | Optional | `ASCII String` | `"ACME"` | 
+| `expedited` | Boolean Flag indicating whether this leg is expedited. (Savi will assume `False` | Optional | `Boolean` | `true` | 
+
 
 ## SMF Shipment End Contents
 The **`smf-shipment-end`** message will transition the shipment to a state of `ENDED`. This "turns off" ingestion of new data for the shipment and triggers wrap-up analytic summary (including Lambda-based replay of data to re-sort out-of-order and highly-delayed data to enhance analytic accuracy).
