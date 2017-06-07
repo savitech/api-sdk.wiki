@@ -15,7 +15,9 @@ All of our functional APIs use JSON serialization for all request and response d
 The only exception is Savi' _Internet of Things Adapter_ ("IoTA"). Savi's IoTA can accept any input serialization (see [_API-less Ingestion_](https://github.com/savitech/api-sdk/wiki/API-less-Ingestion) for more information). Its response is based on the input protocol. See Savi's Product Management for additional details on Savi's IoTA.
 
 ## Response Codes
-Savi uses strict protocol response codes to allow clients to make simple decisions without parsing response messages (e.g. never re-attempt an `HTTP` `POST` if receiving a `4xx` response code). Savi supports many protocols. See the respective page for response codes by protocol:
+Savi uses strict protocol response codes to allow clients to make simple decisions without parsing response messages (e.g. never re-attempt an `HTTP` `POST` if receiving a `4xx` response code). See our page on [HTTP] (https://github.com/savitech/api-sdk/wiki/HTTP-Response-Codes) for response codes applicable to REST APIs.
+
+Note: Savi supports many protocols. See the respective page for response codes by protocol:
 * [HTTP](https://github.com/savitech/api-sdk/wiki/HTTP-Response-Codes)
 * [FTP](https://github.com/savitech/api-sdk/wiki/FTP-Response-Codes)
 * [GPRS](https://github.com/savitech/api-sdk/wiki/GPRS-Ingestion-and-Response)
