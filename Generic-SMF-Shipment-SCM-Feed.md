@@ -123,3 +123,4 @@ Example Shipment End:
 ##### References Object
 Savi can store multiple references for the shipment using a name-value pattern.  Senders can provide _any number_ of referenceType-referenceId pairs to either help identify their shipments or track useful information about their shipments beyond our standard fields.  Each of these values are indexed along with the shipment to support various searching capabilities.
 
+Further details will be shared when working with the Savi team on your integration.
