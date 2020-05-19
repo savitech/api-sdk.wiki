@@ -1,10 +1,8 @@
 [Home](https://github.com/savitech/api-sdk/wiki)
 [Savi API Standards](https://github.com/savitech/api-sdk/wiki/Savi-API-Standards)
-Response Codes by Protocol
+[Ingestion](https://github.com/savitech/api-sdk/wiki/API-less-Ingestion)
+Response Codes by Protocol:
 * [HTTPS](https://github.com/savitech/api-sdk/wiki/HTTP-Response-Codes)
 * [FTPS](https://github.com/savitech/api-sdk/wiki/FTP-Response-Codes)
 * [GPRS](https://github.com/savitech/api-sdk/wiki/GPRS-Ingestion-and-Response)
 [API Docs](https://github.com/savitech/api-sdk/wiki/API-Docs)
-*[Applications](https://github.com/savitech/api-sdk/wiki/API-Docs)
-* [Algorithms](https://github.com/savitech/api-sdk/wiki/API-Docs)
-* [Ingestion](https://github.com/savitech/api-sdk/wiki/API-less-Ingestion)
