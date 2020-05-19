@@ -1,6 +1,6 @@
-Welcome to Savi's Wiki pages on APIs and SDKs. At this moment we only support public APIs and private SDKs. See child pages for details:
-* [API Documentation](https://github.com/savitech/api-sdk/wiki/Savi-API-Standards) - Active and fully-supported
-* [SDK Documentation](https://github.com/savitech/api-sdk/wiki/Savi-Mobile-Apps) - Links to our apps. Documentation forthcoming 
+Integrations will always be difficult and come with complexities but Savi works to make integrations as seamless as possible for both sides.  This Wiki is intended to overview our integration points and serve as a starting point for integration partnerships.
+
+* [API Documentation](https://github.com/savitech/api-sdk/wiki/Savi-API-Standards) 
 
 ### Help
 For assistance contact help@savi.com
