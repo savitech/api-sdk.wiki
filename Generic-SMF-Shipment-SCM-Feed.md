@@ -1,8 +1,13 @@
 ## Background
-Data providers who do no use already integrated ERP and TMS shipment management feeds may instead send generic shipment logistics messages. These messages all use a data class known as `shipmentLifecycleEvent`. This data class is analogous to the same structure used to publish messages such as those used to exchange intermediate documents typical used in asynchronous message exchanges between Enterprise Buses, Publish/Subscribe systems, value-added networks, etc. As such, rather than using separate API for each action, `shipmentLifecycleEvent` messages use a single state-less "document" that indicates one or more actions, such as:
-* Shipment Creation
-* Shipment Start
-* Shipment End
+
+Senders will typically publish data to Savi for [API-less ingestion](https://github.com/savitech/api-sdk/wiki/API-less-Ingestion) and let Savi handle the heavy lifting of mapping data to fields our system is expecting.
+
+Alternatively, if your system does not have an already defined format or if you decide to send messages in Savi's format that works for us also.  Our `shipmentLifecycleEvent` messages use a single state-less "document" that indicates one or more actions for Shipments, such as:
+* Shipment Creation - Initial message, defaults as a Draft state waiting to be started.
+* Shipment Start - Starts the shipment tracking.  Most often included along with create in the same, single message.
+* Shipment End -  This "turns off" ingestion of new data for the shipment and triggers wrap-up analytic summary (including Lambda-based replay of data to re-sort out-of-order and highly-delayed data to enhance analytic accuracy).  
+
+Note: If a sender ends a shipment before all milestones are reached then the shipment will 1) not have sufficient data for a full summary and – hence – 2) have fewer analytic summary options available.
 
 ## Formats Supported
 As `shipmentLifecycleEvent` messages have nested structure, they must be sent in a format that supports nest of arrays. Savi supports sending of these in the following formats:
@@ -11,16 +16,11 @@ As `shipmentLifecycleEvent` messages have nested structure, they must be sent in
 
 CSV is not supported as it does not support self-described, semi-structured data formats.
 
-Senders can publish this data to Savi for [API-less ingestion](https://github.com/savitech/api-sdk/wiki/API-less-Ingestion) or they can can post these messages to our generic _Notifications Events and Alerts about Things_ server farm (a.k.a. "NEAT") via REST API call (see Swagger for _Applications_ on our [_API Docs_](https://github.com/savitech/api-sdk/wiki/API-Docs) page).
-
-
 ## SMF Shipment Create and Shipment Start Exchange Data Dictionary
 The **create** action indicator will build an entire shipment and place it in a `Draft` state. The **start** action indicator will advance a shipment to the `Ready` state. 
 
-> Note: Sending both action indicators will create, then start, the shipment.
-
 ### Examples
-The following two examples are the simplest shipments possible (one-stop, one-mode):
+The following two examples are the simple shipments with one stop and a single transportation mode:
 
 In JSON:
 ```js
@@ -44,25 +44,22 @@ In JSON:
       "create",
       "start"
     ],
-    "asOfUtc": "2017-04-05T20:07:20.550Z",
+    "asOfUtc": "20??-04-01T00:07:20.550Z",
     "stops": [
       {
         "locationCode": "PLANT123",
         "number": 0,
-        "plannedArrivalUtc": null,
-        "plannedDepartureUtc": "2017-04-01T12:00:00Z"
+        "plannedDepartureUtc": "20XX-04-01T12:00:00Z"
       },
       {
         "locationCode": "DC456",
         "number": 1,
-        "plannedArrivalUtc": "2017-04T11:00:00Z",
-        "plannedDepartureUtc": null
+        "plannedArrivalUtc": "20XX-04-07T11:00:00Z",
       }
     ],
     "legs": [
       {
         "carrierScac": "AABC",
-        "expedited": false,
         "mode": "truck",
         "number": 1
       }
@@ -88,97 +85,26 @@ In XML:
         </references>
         <actionIndicators>create</actionIndicators>
         <actionIndicators>start</actionIndicators>
-        <asOfUtc>2017-04-05T20:07:20.550Z</asOfUtc>
+        <asOfUtc>20??-04-01T00:07:20.550Z</asOfUtc>
         <stops>
             <locationCode>PLANT123</locationCode>
             <number>0</number>
-            <plannedArrivalUtc />
             <plannedDepartureUtc>2017-04-01T12:00:00Z</plannedDepartureUtc>
         </stops>
         <stops>
             <locationCode>DC456</locationCode>
             <number>1</number>
             <plannedArrivalUtc>2017-04T11:00:00Z</plannedArrivalUtc>
-            <plannedDepartureUtc />
         </stops>
         <legs>
             <carrierScac>AABC</carrierScac>
-            <expedited>false</expedited>
             <mode>truck</mode>
             <number>1</number>
         </legs>
     </shipmentLifecycleEvent>
 ```
 
-
-### Action Indicator
-Indication of action desired:
-
-| Field          | Description | Required? | Type | Example |
-|:---------------|:------------|:---------:|:----:|:-------------------|
-| `actionIndicators` | Array of desired actions: Options are:<br><ul><li>`"create"` - Create a shipment</li><li>`"start"` -Start a Shipment</li></ul> | **Mandatory** | `Array of Action Strings` | `["create", "start"]` | 
-| `sourceType` | What type of source is this from: Options are:<br><ul><li>`"operator"` - Human-entry</li><li>`"system"` -System feed</li></ul> | **Mandatory** | `String` | `"system"` | 
-| `sourceId` | Optional ID of your source. Typically consists of an ERP system ID or end user ID. | _Optional_ | `String` | `"S5P"` | 
-
-### Timestamp
-As-of time on which the desired `actionIndicator` occurred:
-
-| Field          | Description | Required? | Type | Example |
-|:---------------|:------------|:---------:|:----:|:-------------------|
-| `asOfUtc` | Actual time when the `actionIndicator` occurred. | **Mandatory** | `ISO-8601 timestamp as String` | `"2016-06-30T20:26:21.000001Z"` | 
-
-### Shipment Identity
-Top-level information identifying the shipment:
-
-| Field          | Description | Required? | Type | Example |
-|:---------------|:------------|:---------:|:----:|:-------------------|
-| `shipperCode` | Shipper's identity code. Typically stock symbol, SCAC or other industry code. | **Mandatory** | `ASCII String` | `"AAPL"` | 
-| `shipmentId` | Unique ID for this shipment, as defined by the shipper. Uses string type to support alpha-numeric characters, leading zeros, etc. | **Mandatory** | `ASCII String` | `"03031234567"` | 
-| `referenceIds` | Savi can store multiple reference IDs for the shipment using a name-value pattern. Each of these values are tokenized and indexed (as searchable documents) to enable multiple reference-based Search.<br><br>See _References Array_ below. | Optional | `References Array` | See _References Object_ examples below | 
-
-##### References Object
-Savi can store multiple reference IDs for the shipment using a keyname-value pattern. Each of these values are tokenized and indexed (as searchable documents) to enable multiple reference-based Search. If these are used, the sender should send as an array of name value pairs:<br><ul><li>"type": "anyString"</li><li>"identifier": "anyString"</li></ul>Senders can provide _any number_ of referenceType-referenceId pairs. See the above reference examples in JSON and XML.
-
-### Shipping Plan Definition
-Each shipment includes two arrays:
-* `stops` indicating the planned shipping points (and optional schedule) where shipment will pick-up, drop-off, or trans-ship goods
-* `legs` indicating how the shipment will be transported (and tracked) between stops
-
-> The number of stops must be greater than or equal to two shipping points. The number of legs must be equal to the number of stops minus one. Savi supports "milk man" routes where the same stop can occur more than once on a shipment (as long as the same stop is not consecutive).
-
-#### Stops defintion
-The `stops` definition is an array consisting of two or more stops, each consisting of the following information:
-
-| Field          | Description | Required? | Type | Example |
-|:---------------|:------------|:---------:|:----:|:-------------------|
-| `number` | Sequence number of the stop in the shipment. Should be from `0` to `N` (where `0` is the Origin is `N` is number of legs).<br><br>This is used as a checksum to ensure order is correct. | **Mandatory** | `Integer` | `0` | 
-| `locationCode` | Sender's unique location code for the stop. See [SMF Generic POI Feed](https://github.com/savitech/api-sdk/wiki/Generic-SMF-POI-Feed) for more. | **Mandatory** | `String` | `"B625"` | 
-| `locationCodeAuthority` | Entity code for the jurisdiction of the `locationCode`. If this is omitted, Savi will assume the stop is on the customer's list of registered POIs (see [SMF Generic POI Feed](https://github.com/savitech/api-sdk/wiki/Generic-SMF-POI-Feed)). Customers can also use the following _global_ location code authorities:<br><ul><li>`"IATA"` - To indicate an IATA airport code </li><li>`"ICAO"` - To indicate a ICAO airport code</li><li>`"UNLOCODE"` - To indicate a UNLOCODE marine port code</li></ul> | _Optional_ | `String` | `"UNLOCODE"` | 
-| `plannedArrivalUtc` | Date-time the vessel is expected to arrive at this stop for pickup or drop-off. | Optional | `ISO-8601 timestamp as String` | `"2016-06-20T06:00:00-0400"` | 
-| `plannedDepartureUtc` | Date-time the vessel is expected to leave from this stop. | Optional | `ISO-8601 timestamp as String` | `"2016-06-20T11:00:00-0400"` | 
-
-> Note: Savi will support ISO-8601 timestamps at resolution levels between whole seconds and milliseconds, inclusive.
-
-#### Legs defintion
-The `legs` definition is an array consisting of one more legs, each consisting of the following information:
-
-| Field          | Description | Required? | Type | Example |
-|:---------------|:------------|:---------:|:----:|:-------------------|
-| `number` | Sequence number of the leg in the shipment. Should be from `1` to `N` (`N` is number of legs).<br><br>This is used as a checksum to ensure order is correct. | **Mandatory** | `Integer` | `1` | 
-| `mode` | Planned transport mode for vessel traversing this leg. Options are:<br><ul><li>air</li><li>ocean</li><li>truck</li><li>rail</li><li>intermodal</li></ul> | Optional | `ASCII String` | `"truck"` | 
-| `carrierScac` | Carrier code for vessel planned to traverse this leg | Optional | `ASCII String` | `"ACME"` | 
-| `expedited` | Boolean Flag indicating whether this leg is expedited. (Savi will assume `False` | Optional | `Boolean` | `true` | 
-
-
-## SMF Shipment End Exchange Data Dictionary
-The **end** action indicator will transition the shipment to a state of `ENDED`. This "turns off" ingestion of new data for the shipment and triggers wrap-up analytic summary (including Lambda-based replay of data to re-sort out-of-order and highly-delayed data to enhance analytic accuracy).
-
-> Note: If a sender ends a shipment before all milestones are reached then the shipment will 1) not have sufficient data for a full summary and – hence – 2) have fewer analytic summary options available.
-
-### Examples
-Examples to end the examples started above:
-
-In JSON:
+Example Shipment End:
 ```js
 {
   "shipmentLifecyleEvent": {
@@ -189,31 +115,11 @@ In JSON:
     "actionIndicators": [
       "end"
     ],
-    "asOfUtc": "2016-07-05T12:15:21Z"
+    "asOfUtc": "20??-04-08T12:15:21Z"
   }
 }
 ```
-In XML:
-```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-	<shipmentLifecyleEvent>
-		<shipperCode>[YOUR_SHIPPER_CODE]</shipperCode>
-		<shipmentId>[YOUR_SHIPMENT_ID]</shipmentId>
-		<sourceId>[YOUR_SYSTEM_ID or USER_ID]</sourceId>
-		<sourceType>operator</sourceType>
-		<actionIndicators>end</actionIndicators>
-		<asOfUtc>2016-07-05T12:15:21Z</asOfUtc>
-	</shipmentLifecyleEvent>
-```
 
+##### References Object
+Savi can store multiple references for the shipment using a name-value pattern.  Senders can provide _any number_ of referenceType-referenceId pairs to either help identify their shipments or track useful information about their shipments beyond our standard fields.  Each of these values are indexed along with the shipment to support various searching capabilities.
 
-The shipment eend message will include the following elements:
-
-| Field          | Description | Required? | Type | Example |
-|:---------------|:------------|:---------:|:----:|:-------------------|
-| `shipperCode` | Shipper's identity code. Typically stock symbol, SCAC or other industry code. | **Mandatory** | `ASCII String` | `"AAPL"` | 
-| `shipmentId` | Unique ID for this shipment, as defined by the shipper. Uses string type to support alpha-numeric characters, leading zeros, etc. | **Mandatory** | `ASCII String` | `"03031234567"` | 
-| `sourceType` | What type of source is this from: Options are:<br><ul><li>`"operator"` - Human-entry</li><li>`"system"` -System feed</li></ul> | **Mandatory** | `String` | `"system"` | 
-| `sourceId` | Optional ID of your source. Typically consists of an ERP system ID or end user ID. | _Optional_ | `String` | `"S5P"` |
-| `actionIndicators` | Array of desired actions: Options are:<br><ul><li>`"end"` - End a shipment</li></ul> | **Mandatory** | `Array of Action Strings` | `["end"]` | 
-| `asOfUtc` | Actual time when the `actionIndicator` occurred. | **Mandatory** | `ISO-8601 timestamp as String` | `"2016-07-05T12:15:21Z"` | 
