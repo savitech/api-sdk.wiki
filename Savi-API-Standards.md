@@ -43,6 +43,4 @@ Unless otherwise documented, all APIs adhere to the following response time SLAs
 |:--------|------:|
 | Connectivity Timeout | 2 seconds |
 | Response Timeout | 20 seconds |
-
-## Developer Documentation
-Savi uses the [Open API Specification](https://github.com/OAI/OpenAPI-Specification) via _Swagger_ to provide live documentation of our APIs. 
+ 
