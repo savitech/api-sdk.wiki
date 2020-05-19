@@ -3,7 +3,7 @@ Savi uses an "API-less" approach to ingestion of data. Simply send data, in any 
 
 | Protocol | URL | Authentication Instructions |
 |:--------:|:----|:---------------------------------|
-| [HTTPS](https://github.com/savitech/api-sdk/wiki/HTTP-Response-Codes) | `https://iota-https.savi.io` | BASIC Auth |
+| [HTTPS](https://github.com/savitech/api-sdk/wiki/HTTP-Response-Codes) | `https://iota-https.savi.io` | Basic Auth |
 | [FTPS](https://github.com/savitech/api-sdk/wiki/FTP-Response-Codes) | `ftps://iota-ftps.savi.io` | `Logon ID = pubKey`, `Logon Password = password` |
 
 _See our [REST API Standards](https://github.com/savitech/api-sdk/wiki/Savi-API-Standards) and respective protocols for response codes and additional instructions._ 
